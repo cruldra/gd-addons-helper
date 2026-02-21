@@ -1,317 +1,219 @@
-"""发布模块 - 自动提交到Godot Asset Library
+"""发布模块 - 使用 browser-use 自动提交到 Godot Asset Library
 
-使用Playwright实现浏览器自动化
+使用 browser-use 让 AI 自动填写表单，支持 OpenAI 和 OpenRouter
 """
 
+import asyncio
+import os
 from pathlib import Path
-from typing import Optional
-from urllib.parse import urlparse
+from typing import Optional, Tuple
 
-from playwright.sync_api import sync_playwright, Page, TimeoutError as PlaywrightTimeout
 from rich.console import Console
+from rich.prompt import Confirm
 
 from gah.config import ConfigManager
 from gah.plugin import PluginInfo
-
 
 console = Console()
 
 
 class AssetLibraryPublisher:
-    """Godot Asset Library自动发布器"""
+    """Godot Asset Library 自动发布器 - 使用 browser-use"""
     
     ASSET_LIBRARY_URL = "https://godotengine.org/asset-library/asset"
     SUBMIT_URL = "https://godotengine.org/asset-library/asset/submit"
     
-    # Godot版本选项映射
-    GODOT_VERSIONS = {
-        "3.0": "3.0",
-        "3.1": "3.1",
-        "3.2": "3.2",
-        "3.3": "3.3",
-        "3.4": "3.4",
-        "3.5": "3.5",
-        "4.0": "4.0",
-        "4.1": "4.1",
-        "4.2": "4.2",
-        "4.3": "4.3",
-        "4.4": "4.4",
-    }
-    
-    # 分类映射
-    CATEGORIES = {
-        "2D Tools": 1,
-        "3D Tools": 2,
-        "Animation": 3,
-        "Audio": 4,
-        "Editor Tools": 5,
-        "Games": 6,
-        "GUI": 7,
-        "Input": 8,
-        "Misc": 9,
-        "Network": 10,
-        "Particles": 11,
-        "Physics": 12,
-        "Shaders": 13,
-        "Templates": 14,
-        "Tools": 15,
-        "Visual Effects": 16,
-    }
+    # OpenRouter 基础 URL
+    OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
     
     def __init__(self, config: ConfigManager) -> None:
         self.config = config
-        self._playwright = None
-        self._browser = None
     
     def publish(
         self,
         plugin_info: PluginInfo,
         repo_url: str,
         icon_path: Optional[Path] = None,
-        headless: bool = False,
     ) -> bool:
-        """发布插件到Godot Asset Library
-        
-        Args:
-            plugin_info: 插件信息
-            repo_url: GitHub仓库URL
-            icon_path: 图标文件路径
-            headless: 是否使用无头模式(默认False以让用户看到操作)
-            
-        Returns:
-            是否成功提交
-        """
-        with sync_playwright() as p:
-            # 启动浏览器
-            browser = p.chromium.launch(
-                headless=headless,
-                slow_mo=100,  # 减慢操作以便观察
-            )
-            
-            try:
-                context = browser.new_context(
-                    viewport={"width": 1280, "height": 800}
-                )
-                page = context.new_page()
-                
-                console.print("  [dim]正在打开Godot Asset Library...[/dim]")
-                
-                # 1. 打开资产库
-                page.goto(self.ASSET_LIBRARY_URL)
-                page.wait_for_load_state("networkidle")
-                
-                # 2. 检查是否已登录
-                if not self._check_login(page):
-                    console.print("  [yellow]![/yellow] 需要登录Godot账户")
-                    console.print("  [dim]请在打开的浏览器窗口中完成登录...[/dim]")
-                    
-                    if not self._wait_for_login(page):
-                        console.print("  [red]✗[/red] 登录超时或失败")
-                        return False
-                
-                console.print("  [green]✓[/green] 已登录")
-                
-                # 3. 导航到提交页面
-                console.print("  [dim]导航到提交页面...[/dim]")
-                page.goto(self.SUBMIT_URL)
-                page.wait_for_load_state("networkidle")
-                
-                # 4. 填写表单
-                console.print("  [dim]正在填写表单...[/dim]")
-                self._fill_form(page, plugin_info, repo_url, icon_path)
-                
-                console.print("  [green]✓[/green] 表单已填写")
-                
-                # 5. 等待用户确认提交
-                console.print("\n  [bold yellow]请检查表单内容,确认无误后:[/bold yellow]")
-                console.print("  1. 手动点击页面上的 'Submit' 按钮")
-                console.print("  2. 或者关闭浏览器取消提交")
-                console.print("\n  [dim]等待提交完成...[/dim]")
-                
-                # 等待页面跳转或用户关闭
-                try:
-                    # 等待一段时间看是否会跳转到成功页面
-                    page.wait_for_url("**/asset/**", timeout=30000)
-                    console.print("  [green]✓[/green] 检测到提交成功!")
-                    return True
-                except PlaywrightTimeout:
-                    console.print("  [yellow]![/yellow] 等待超时,请手动确认提交状态")
-                    return False
-                
-            finally:
-                if not headless:
-                    console.print("  [dim]按任意键关闭浏览器...[/dim]")
-                    input()
-                browser.close()
+        """发布插件到 Godot Asset Library (同步入口)"""
+        return asyncio.run(self._publish_async(plugin_info, repo_url, icon_path))
     
-    def _check_login(self, page: Page) -> bool:
-        """检查用户是否已登录"""
-        try:
-            # 检查是否存在登录按钮或用户菜单
-            # 如果页面有"Submit Asset"链接且可点击,说明已登录
-            submit_link = page.locator('a[href="/asset-library/asset/submit"]')
-            return submit_link.is_visible(timeout=2000)
-        except PlaywrightTimeout:
-            return False
-    
-    def _wait_for_login(self, page: Page, timeout: int = 120000) -> bool:
-        """等待用户完成登录
-        
-        Args:
-            page: Playwright页面
-            timeout: 超时时间(毫秒)
-            
-        Returns:
-            是否成功登录
-        """
-        # 点击登录按钮
-        try:
-            login_link = page.locator('a[href*="login"], a:has-text("Login"), a:has-text("Sign in")').first
-            if login_link.is_visible(timeout=5000):
-                login_link.click()
-        except PlaywrightTimeout:
-            pass
-        
-        # 等待登录完成(通过检测提交链接是否出现)
-        try:
-            page.wait_for_selector('a[href="/asset-library/asset/submit"]', timeout=timeout)
-            return True
-        except PlaywrightTimeout:
-            return False
-    
-    def _fill_form(
-        self,
-        page: Page,
-        plugin_info: PluginInfo,
-        repo_url: str,
-        icon_path: Optional[Path],
-    ) -> None:
-        """填写提交表单"""
-        
-        # Asset Name
-        page.fill('input[name="title"], input#title, input[placeholder*="Asset name"]', plugin_info.name)
-        
-        # Category
-        category_value = self.CATEGORIES.get(plugin_info.category, 15)  # 默认Tools
-        page.select_option('select[name="category_id"], select#category_id', str(category_value))
-        
-        # Godot Version
-        godot_ver = self._map_godot_version(plugin_info.godot_version)
-        page.select_option('select[name="godot_version"], select#godot_version', godot_ver)
-        
-        # Version String
-        page.fill('input[name="version_string"], input#version_string', plugin_info.version)
-        
-        # Repository Provider (GitHub)
-        page.select_option('select[name="repo_provider"], select#repo_provider', 'GitHub')
-        
-        # Repository URL
-        page.fill('input[name="repo_url"], input#repo_url', repo_url)
-        
-        # Download Commit or Tag
-        # 尝试提取tag或分支
-        tag = f"v{plugin_info.version}"
-        page.fill('input[name="commit"], input#commit', tag)
-        
-        # Icon URL (可选)
-        if icon_path and icon_path.exists():
-            # 构建GitHub raw URL
-            raw_url = self._build_raw_icon_url(repo_url, icon_path.name)
-            if raw_url:
-                page.fill('input[name="icon_url"], input#icon_url', raw_url)
-        
-        # Description
-        page.fill('textarea[name="description"], textarea#description', plugin_info.description)
-        
-        # License
-        page.select_option('select[name="license"], select#license', plugin_info.license)
-        
-        # Cost (免费)
-        page.select_option('select[name="cost"], select#cost', 'CC0')  # 或 'MIT' 等
-    
-    def _map_godot_version(self, version: str) -> str:
-        """映射Godot版本到选项值"""
-        # 提取主版本号,如 "4.2.1" -> "4.2"
-        parts = version.split(".")
-        if len(parts) >= 2:
-            major_minor = f"{parts[0]}.{parts[1]}"
-            return self.GODOT_VERSIONS.get(major_minor, "4.2")
-        return "4.2"
-    
-    def _build_raw_icon_url(self, repo_url: str, icon_filename: str = "icon.png") -> Optional[str]:
-        """构建GitHub raw文件URL"""
-        try:
-            parsed = urlparse(repo_url)
-            if parsed.netloc != "github.com":
-                return None
-            
-            # 提取用户和仓库名
-            path_parts = parsed.path.strip("/").split("/")
-            if len(path_parts) >= 2:
-                user, repo = path_parts[0], path_parts[1]
-                # 构建raw URL (假设tag是v1.0.0格式)
-                return f"https://raw.githubusercontent.com/{user}/{repo}/v{{version}}/{icon_filename}"
-            
-            return None
-        except Exception:
-            return None
-
-
-class HeadlessPublisher(AssetLibraryPublisher):
-    """无头发布器(用于CI/CD)"""
-    
-    def publish_with_credentials(
+    async def _publish_async(
         self,
         plugin_info: PluginInfo,
         repo_url: str,
-        credentials: dict,
         icon_path: Optional[Path] = None,
     ) -> bool:
-        """无头模式发布(需要预先提供登录凭证)
+        """异步发布插件"""
+        try:
+            from browser_use import Agent, Browser, ChatOpenAI
+        except ImportError as e:
+            console.print(f"[red]✗[/red] 缺少依赖: {e}")
+            console.print("[dim]请运行: uv add browser-use[/dim]")
+            return False
         
-        Args:
-            plugin_info: 插件信息
-            repo_url: GitHub仓库URL
-            credentials: 包含username和password的字典
-            icon_path: 图标文件路径
+        # 获取 API key 和配置
+        api_key, base_url, model, provider = self._get_api_config()
+        
+        if not api_key:
+            console.print("\n[yellow]![/yellow] 需要提供 API Key 来使用 browser-use")
+            console.print("[dim]你可以:[/dim]")
+            console.print("  1. 运行 'gah init --openai-api-key your-key' 配置 OpenAI")
+            console.print("  2. 运行 'gah init --openrouter-api-key your-key' 配置 OpenRouter")
+            console.print("  3. 设置环境变量: export OPENAI_API_KEY=your-key 或 OPENROUTER_API_KEY=your-key")
+            console.print("  4. 使用 --skip-browser 跳过自动提交，手动填写表单")
             
-        Returns:
-            是否成功提交
-        """
-        with sync_playwright() as p:
-            browser = p.chromium.launch(headless=True)
-            
-            try:
-                context = browser.new_context()
-                page = context.new_page()
-                
-                # 登录流程
-                page.goto(self.ASSET_LIBRARY_URL)
-                self._perform_login(page, credentials)
-                page.wait_for_load_state("networkidle")
-                
-                # 继续提交流程
-                page.goto(self.SUBMIT_URL)
-                self._fill_form(page, plugin_info, repo_url, icon_path)
-                
-                # 提交表单
-                page.click('button[type="submit"], input[type="submit"]')
-                
-                # 等待成功提示
-                page.wait_for_selector(".alert-success, .success-message", timeout=10000)
-                
-                return True
-                
-            except Exception as e:
-                console.print(f"  [red]✗[/red] 发布失败: {e}")
+            if not Confirm.ask("\n是否继续手动提交？", default=True):
                 return False
-            finally:
-                browser.close()
+            
+            console.print("\n[dim]请手动访问: https://godotengine.org/asset-library/asset/submit[/dim]\n")
+            return False
+        
+        # 设置环境变量
+        if provider == "openrouter":
+            os.environ["OPENAI_API_KEY"] = api_key
+            os.environ["OPENAI_BASE_URL"] = self.OPENROUTER_BASE_URL
+        else:
+            os.environ["OPENAI_API_KEY"] = api_key
+            if base_url:
+                os.environ["OPENAI_BASE_URL"] = base_url
+        
+        console.print(f"  [dim]正在启动浏览器代理 (使用 {provider})...[/dim]")
+        
+        try:
+            browser = Browser()
+            
+            # 构建任务描述
+            task = self._build_task(plugin_info, repo_url, icon_path)
+            
+            console.print(f"  [dim]任务: 自动填写 Godot Asset Library 表单...[/dim]")
+            
+            # 创建 LLM
+            # browser-use 的 ChatOpenAI 通过环境变量读取配置
+            llm = ChatOpenAI(model=model)
+            
+            agent = Agent(
+                task=task,
+                llm=llm,
+                browser=browser,
+            )
+            
+            console.print("  [dim]正在自动填写表单，请稍候... (不要关闭浏览器)[/dim]")
+            
+            # 运行 agent
+            result = await agent.run()
+            
+            if result:
+                console.print(f"[green]✓[/green] 表单填写完成")
+                console.print("\n[bold yellow]请检查浏览器中的表单内容，确认无误后点击提交按钮[/bold yellow]")
+                console.print("[dim]完成后按回车键继续...[/dim]")
+                input()
+                return True
+            else:
+                console.print("[yellow]![/yellow] 表单填写可能未完成")
+                return False
+                
+        except Exception as e:
+            console.print(f"[red]✗[/red] 浏览器自动化失败: {e}")
+            console.print("[dim]你可以访问 https://godotengine.org/asset-library/asset 手动提交[/dim]")
+            return False
     
-    def _perform_login(self, page: Page, credentials: dict) -> None:
-        """执行登录"""
-        page.click('a[href*="login"]')
-        page.fill('input[name="username"], input#username', credentials["username"])
-        page.fill('input[name="password"], input#password', credentials["password"])
-        page.click('button[type="submit"], input[type="submit"]')
-        page.wait_for_load_state("networkidle")
+    def _get_api_config(self) -> Tuple[Optional[str], Optional[str], str, str]:
+        """获取 API 配置
+        
+        按优先级检查:
+        1. 环境变量 OPENAI_API_KEY / OPENROUTER_API_KEY
+        2. 配置文件中的 openai.api_key / openrouter.api_key
+        3. .env 文件
+        
+        Returns:
+            (api_key, base_url, model, provider)
+        """
+        # 1. 检查 OpenAI 环境变量
+        api_key = os.getenv("OPENAI_API_KEY")
+        if api_key:
+            return api_key, None, "gpt-4o-mini", "openai"
+        
+        # 2. 检查 OpenRouter 环境变量
+        api_key = os.getenv("OPENROUTER_API_KEY")
+        if api_key:
+            # OpenRouter 支持免费模型，比如 openai/gpt-4o-mini
+            model = os.getenv("OPENROUTER_MODEL", "openai/gpt-4o-mini")
+            return api_key, self.OPENROUTER_BASE_URL, model, "openrouter"
+        
+        # 3. 检查配置文件 - OpenAI
+        api_key = self.config.get("openai.api_key")
+        if api_key:
+            return api_key, None, "gpt-4o-mini", "openai"
+        
+        # 4. 检查配置文件 - OpenRouter
+        api_key = self.config.get("openrouter.api_key")
+        if api_key:
+            model = self.config.get("openrouter.model", "openai/gpt-4o-mini")
+            return api_key, self.OPENROUTER_BASE_URL, model, "openrouter"
+        
+        # 5. 检查 .env 文件
+        try:
+            from pathlib import Path
+            env_path = Path.cwd() / ".env"
+            if env_path.exists():
+                with open(env_path, "r", encoding="utf-8") as f:
+                    for line in f:
+                        line = line.strip()
+                        if line.startswith("OPENAI_API_KEY="):
+                            return line.split("=", 1)[1].strip('"\''), None, "gpt-4o-mini", "openai"
+                        elif line.startswith("OPENROUTER_API_KEY="):
+                            key = line.split("=", 1)[1].strip('"\'')
+                            model = "openai/gpt-4o-mini"
+                            return key, self.OPENROUTER_BASE_URL, model, "openrouter"
+        except Exception:
+            pass
+        
+        return None, None, "", ""
+    
+    def _build_task(
+        self,
+        plugin_info: PluginInfo,
+        repo_url: str,
+        icon_path: Optional[Path] = None,
+    ) -> str:
+        """构建 browser-use 任务描述"""
+        
+        # 构建图标 URL
+        icon_url = ""
+        if icon_path and icon_path.exists():
+            repo_parts = repo_url.replace("https://github.com/", "").strip("/").split("/")
+            if len(repo_parts) >= 2:
+                username, repo = repo_parts[0], repo_parts[1]
+                icon_url = f"https://raw.githubusercontent.com/{username}/{repo}/v{plugin_info.version}/icon.png"
+        
+        task = f"""Go to {self.SUBMIT_URL} and fill in the Godot Asset Library submission form with these exact values:
+
+1. Asset Name: {plugin_info.name}
+2. Category: {plugin_info.category}
+3. Godot Version: {plugin_info.godot_version}
+4. Version String: {plugin_info.version}
+5. Repository Provider: GitHub
+6. Repository URL: {repo_url}
+7. Download Commit or Tag: v{plugin_info.version}"""
+        
+        if icon_url:
+            task += f"\n8. Icon URL: {icon_url}"
+        
+        task += f"""
+9. Description: {plugin_info.description}
+10. License: {plugin_info.license}
+
+Instructions:
+1. Navigate to {self.SUBMIT_URL}
+2. Fill each field one by one with the values listed above
+3. For dropdown menus, click and select the correct option
+4. For text fields, clear any existing content and type the new value
+5. Wait for each field to be filled before moving to the next
+6. When ALL fields are filled, STOP and mark the task as complete
+7. DO NOT click the Submit button
+8. DO NOT refresh or navigate to any other page
+
+IMPORTANT: Once all fields are filled, simply stop and indicate success. The user will manually review and submit the form."""
+        
+        return task

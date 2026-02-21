@@ -1,0 +1,1513 @@
+{
+  "entries": {
+    "D:\\Sources\\gd-addons-helper\\src\\gah\\plugin.py": {
+      "path": "D:\\Sources\\gd-addons-helper\\src\\gah\\plugin.py",
+      "content_hash": 16901793237896635219,
+      "nodes": [
+        {
+          "id": 35,
+          "name": "PluginInfo",
+          "kind": "Function",
+          "location": {
+            "file": "D:\\Sources\\gd-addons-helper\\src\\gah\\plugin.py",
+            "line_start": 13,
+            "line_end": 24,
+            "column_start": 0,
+            "column_end": 0
+          },
+          "language": "python",
+          "visibility": "Public",
+          "lines_of_code": 12,
+          "full_name": "PluginInfo",
+          "parent_id": null,
+          "is_async": false,
+          "is_test": false,
+          "is_generated": false,
+          "attributes": [
+            "dataclass"
+          ],
+          "documentation": null
+        },
+        {
+          "id": 36,
+          "name": "PluginManager",
+          "kind": "Function",
+          "location": {
+            "file": "D:\\Sources\\gd-addons-helper\\src\\gah\\plugin.py",
+            "line_start": 27,
+            "line_end": 358,
+            "column_start": 0,
+            "column_end": 0
+          },
+          "language": "python",
+          "visibility": "Public",
+          "lines_of_code": 332,
+          "full_name": "PluginManager",
+          "parent_id": null,
+          "is_async": false,
+          "is_test": false,
+          "is_generated": false,
+          "attributes": [],
+          "documentation": null
+        },
+        {
+          "id": 37,
+          "name": "__init__",
+          "kind": "Function",
+          "location": {
+            "file": "D:\\Sources\\gd-addons-helper\\src\\gah\\plugin.py",
+            "line_start": 50,
+            "line_end": 63,
+            "column_start": 0,
+            "column_end": 0
+          },
+          "language": "python",
+          "visibility": "Private",
+          "lines_of_code": 14,
+          "full_name": "PluginManager.__init__",
+          "parent_id": null,
+          "is_async": false,
+          "is_test": false,
+          "is_generated": false,
+          "attributes": [],
+          "documentation": null
+        },
+        {
+          "id": 38,
+          "name": "collect_info",
+          "kind": "Function",
+          "location": {
+            "file": "D:\\Sources\\gd-addons-helper\\src\\gah\\plugin.py",
+            "line_start": 65,
+            "line_end": 117,
+            "column_start": 0,
+            "column_end": 0
+          },
+          "language": "python",
+          "visibility": "Public",
+          "lines_of_code": 53,
+          "full_name": "PluginManager.collect_info",
+          "parent_id": null,
+          "is_async": false,
+          "is_test": false,
+          "is_generated": false,
+          "attributes": [],
+          "documentation": null
+        },
+        {
+          "id": 39,
+          "name": "_read_existing_config",
+          "kind": "Function",
+          "location": {
+            "file": "D:\\Sources\\gd-addons-helper\\src\\gah\\plugin.py",
+            "line_start": 119,
+            "line_end": 140,
+            "column_start": 0,
+            "column_end": 0
+          },
+          "language": "python",
+          "visibility": "Private",
+          "lines_of_code": 22,
+          "full_name": "PluginManager._read_existing_config",
+          "parent_id": null,
+          "is_async": false,
+          "is_test": false,
+          "is_generated": false,
+          "attributes": [],
+          "documentation": null
+        },
+        {
+          "id": 40,
+          "name": "_get_version_from_git",
+          "kind": "Function",
+          "location": {
+            "file": "D:\\Sources\\gd-addons-helper\\src\\gah\\plugin.py",
+            "line_start": 142,
+            "line_end": 157,
+            "column_start": 0,
+            "column_end": 0
+          },
+          "language": "python",
+          "visibility": "Private",
+          "lines_of_code": 16,
+          "full_name": "PluginManager._get_version_from_git",
+          "parent_id": null,
+          "is_async": false,
+          "is_test": false,
+          "is_generated": false,
+          "attributes": [],
+          "documentation": null
+        },
+        {
+          "id": 41,
+          "name": "_get_author_from_git",
+          "kind": "Function",
+          "location": {
+            "file": "D:\\Sources\\gd-addons-helper\\src\\gah\\plugin.py",
+            "line_start": 159,
+            "line_end": 171,
+            "column_start": 0,
+            "column_end": 0
+          },
+          "language": "python",
+          "visibility": "Private",
+          "lines_of_code": 13,
+          "full_name": "PluginManager._get_author_from_git",
+          "parent_id": null,
+          "is_async": false,
+          "is_test": false,
+          "is_generated": false,
+          "attributes": [],
+          "documentation": null
+        },
+        {
+          "id": 42,
+          "name": "get_git_remote_url",
+          "kind": "Function",
+          "location": {
+            "file": "D:\\Sources\\gd-addons-helper\\src\\gah\\plugin.py",
+            "line_start": 173,
+            "line_end": 194,
+            "column_start": 0,
+            "column_end": 0
+          },
+          "language": "python",
+          "visibility": "Public",
+          "lines_of_code": 22,
+          "full_name": "PluginManager.get_git_remote_url",
+          "parent_id": null,
+          "is_async": false,
+          "is_test": false,
+          "is_generated": false,
+          "attributes": [],
+          "documentation": null
+        },
+        {
+          "id": 43,
+          "name": "prepare_for_publish",
+          "kind": "Function",
+          "location": {
+            "file": "D:\\Sources\\gd-addons-helper\\src\\gah\\plugin.py",
+            "line_start": 196,
+            "line_end": 226,
+            "column_start": 0,
+            "column_end": 0
+          },
+          "language": "python",
+          "visibility": "Public",
+          "lines_of_code": 31,
+          "full_name": "PluginManager.prepare_for_publish",
+          "parent_id": null,
+          "is_async": false,
+          "is_test": false,
+          "is_generated": false,
+          "attributes": [],
+          "documentation": null
+        },
+        {
+          "id": 44,
+          "name": "_write_plugin_cfg",
+          "kind": "Function",
+          "location": {
+            "file": "D:\\Sources\\gd-addons-helper\\src\\gah\\plugin.py",
+            "line_start": 228,
+            "line_end": 244,
+            "column_start": 0,
+            "column_end": 0
+          },
+          "language": "python",
+          "visibility": "Private",
+          "lines_of_code": 17,
+          "full_name": "PluginManager._write_plugin_cfg",
+          "parent_id": null,
+          "is_async": false,
+          "is_test": false,
+          "is_generated": false,
+          "attributes": [],
+          "documentation": null
+        },
+        {
+          "id": 45,
+          "name": "_write_readme",
+          "kind": "Function",
+          "location": {
+            "file": "D:\\Sources\\gd-addons-helper\\src\\gah\\plugin.py",
+            "line_start": 246,
+            "line_end": 279,
+            "column_start": 0,
+            "column_end": 0
+          },
+          "language": "python",
+          "visibility": "Private",
+          "lines_of_code": 34,
+          "full_name": "PluginManager._write_readme",
+          "parent_id": null,
+          "is_async": false,
+          "is_test": false,
+          "is_generated": false,
+          "attributes": [],
+          "documentation": null
+        },
+        {
+          "id": 46,
+          "name": "_write_license",
+          "kind": "Function",
+          "location": {
+            "file": "D:\\Sources\\gd-addons-helper\\src\\gah\\plugin.py",
+            "line_start": 281,
+            "line_end": 338,
+            "column_start": 0,
+            "column_end": 0
+          },
+          "language": "python",
+          "visibility": "Private",
+          "lines_of_code": 58,
+          "full_name": "PluginManager._write_license",
+          "parent_id": null,
+          "is_async": false,
+          "is_test": false,
+          "is_generated": false,
+          "attributes": [],
+          "documentation": null
+        },
+        {
+          "id": 47,
+          "name": "_create_icon_placeholder",
+          "kind": "Function",
+          "location": {
+            "file": "D:\\Sources\\gd-addons-helper\\src\\gah\\plugin.py",
+            "line_start": 340,
+            "line_end": 358,
+            "column_start": 0,
+            "column_end": 0
+          },
+          "language": "python",
+          "visibility": "Private",
+          "lines_of_code": 19,
+          "full_name": "PluginManager._create_icon_placeholder",
+          "parent_id": null,
+          "is_async": false,
+          "is_test": false,
+          "is_generated": false,
+          "attributes": [],
+          "documentation": null
+        },
+        {
+          "id": 48,
+          "name": "<module:D:\\Sources\\gd-addons-helper\\src\\gah\\plugin.py>",
+          "kind": "Function",
+          "location": {
+            "file": "D:\\Sources\\gd-addons-helper\\src\\gah\\plugin.py",
+            "line_start": 1,
+            "line_end": 358,
+            "column_start": 0,
+            "column_end": 0
+          },
+          "language": "python",
+          "visibility": "Public",
+          "lines_of_code": 358,
+          "full_name": "<module:D:\\Sources\\gd-addons-helper\\src\\gah\\plugin.py>",
+          "parent_id": null,
+          "is_async": false,
+          "is_test": false,
+          "is_generated": false,
+          "attributes": [],
+          "documentation": null
+        }
+      ],
+      "edges": [
+        {
+          "from": 36,
+          "to": 39,
+          "confidence": "Certain",
+          "is_conditional": false,
+          "is_recursive": false,
+          "call_count": 1
+        },
+        {
+          "from": 36,
+          "to": 40,
+          "confidence": "Certain",
+          "is_conditional": false,
+          "is_recursive": false,
+          "call_count": 1
+        },
+        {
+          "from": 36,
+          "to": 41,
+          "confidence": "Certain",
+          "is_conditional": false,
+          "is_recursive": false,
+          "call_count": 1
+        },
+        {
+          "from": 36,
+          "to": 35,
+          "confidence": "Certain",
+          "is_conditional": false,
+          "is_recursive": false,
+          "call_count": 1
+        },
+        {
+          "from": 36,
+          "to": 44,
+          "confidence": "Certain",
+          "is_conditional": false,
+          "is_recursive": false,
+          "call_count": 1
+        },
+        {
+          "from": 36,
+          "to": 45,
+          "confidence": "Certain",
+          "is_conditional": false,
+          "is_recursive": false,
+          "call_count": 1
+        },
+        {
+          "from": 36,
+          "to": 46,
+          "confidence": "Certain",
+          "is_conditional": false,
+          "is_recursive": false,
+          "call_count": 1
+        },
+        {
+          "from": 36,
+          "to": 47,
+          "confidence": "Certain",
+          "is_conditional": false,
+          "is_recursive": false,
+          "call_count": 1
+        },
+        {
+          "from": 36,
+          "to": 37,
+          "confidence": "Certain",
+          "is_conditional": false,
+          "is_recursive": false,
+          "call_count": 1
+        }
+      ],
+      "entry_points": [
+        48
+      ]
+    },
+    "D:\\Sources\\gd-addons-helper\\src\\gah\\__init__.py": {
+      "path": "D:\\Sources\\gd-addons-helper\\src\\gah\\__init__.py",
+      "content_hash": 14879345620672332449,
+      "nodes": [
+        {
+          "id": 1,
+          "name": "<module:D:\\Sources\\gd-addons-helper\\src\\gah\\__init__.py>",
+          "kind": "Function",
+          "location": {
+            "file": "D:\\Sources\\gd-addons-helper\\src\\gah\\__init__.py",
+            "line_start": 1,
+            "line_end": 8,
+            "column_start": 0,
+            "column_end": 0
+          },
+          "language": "python",
+          "visibility": "Public",
+          "lines_of_code": 8,
+          "full_name": "<module:D:\\Sources\\gd-addons-helper\\src\\gah\\__init__.py>",
+          "parent_id": null,
+          "is_async": false,
+          "is_test": false,
+          "is_generated": false,
+          "attributes": [],
+          "documentation": null
+        }
+      ],
+      "edges": [],
+      "entry_points": [
+        1
+      ]
+    },
+    "D:\\Sources\\gd-addons-helper\\src\\gah\\godot.py": {
+      "path": "D:\\Sources\\gd-addons-helper\\src\\gah\\godot.py",
+      "content_hash": 15917987547127796513,
+      "nodes": [
+        {
+          "id": 28,
+          "name": "GodotManager",
+          "kind": "Function",
+          "location": {
+            "file": "D:\\Sources\\gd-addons-helper\\src\\gah\\godot.py",
+            "line_start": 15,
+            "line_end": 189,
+            "column_start": 0,
+            "column_end": 0
+          },
+          "language": "python",
+          "visibility": "Public",
+          "lines_of_code": 175,
+          "full_name": "GodotManager",
+          "parent_id": null,
+          "is_async": false,
+          "is_test": false,
+          "is_generated": false,
+          "attributes": [],
+          "documentation": null
+        },
+        {
+          "id": 29,
+          "name": "__init__",
+          "kind": "Function",
+          "location": {
+            "file": "D:\\Sources\\gd-addons-helper\\src\\gah\\godot.py",
+            "line_start": 18,
+            "line_end": 20,
+            "column_start": 0,
+            "column_end": 0
+          },
+          "language": "python",
+          "visibility": "Private",
+          "lines_of_code": 3,
+          "full_name": "GodotManager.__init__",
+          "parent_id": null,
+          "is_async": false,
+          "is_test": false,
+          "is_generated": false,
+          "attributes": [],
+          "documentation": null
+        },
+        {
+          "id": 30,
+          "name": "find_godot",
+          "kind": "Function",
+          "location": {
+            "file": "D:\\Sources\\gd-addons-helper\\src\\gah\\godot.py",
+            "line_start": 22,
+            "line_end": 58,
+            "column_start": 0,
+            "column_end": 0
+          },
+          "language": "python",
+          "visibility": "Public",
+          "lines_of_code": 37,
+          "full_name": "GodotManager.find_godot",
+          "parent_id": null,
+          "is_async": false,
+          "is_test": false,
+          "is_generated": false,
+          "attributes": [],
+          "documentation": null
+        },
+        {
+          "id": 31,
+          "name": "get_version",
+          "kind": "Function",
+          "location": {
+            "file": "D:\\Sources\\gd-addons-helper\\src\\gah\\godot.py",
+            "line_start": 60,
+            "line_end": 78,
+            "column_start": 0,
+            "column_end": 0
+          },
+          "language": "python",
+          "visibility": "Public",
+          "lines_of_code": 19,
+          "full_name": "GodotManager.get_version",
+          "parent_id": null,
+          "is_async": false,
+          "is_test": false,
+          "is_generated": false,
+          "attributes": [],
+          "documentation": null
+        },
+        {
+          "id": 32,
+          "name": "create_project",
+          "kind": "Function",
+          "location": {
+            "file": "D:\\Sources\\gd-addons-helper\\src\\gah\\godot.py",
+            "line_start": 80,
+            "line_end": 153,
+            "column_start": 0,
+            "column_end": 0
+          },
+          "language": "python",
+          "visibility": "Public",
+          "lines_of_code": 74,
+          "full_name": "GodotManager.create_project",
+          "parent_id": null,
+          "is_async": false,
+          "is_test": false,
+          "is_generated": false,
+          "attributes": [],
+          "documentation": null
+        },
+        {
+          "id": 33,
+          "name": "validate_project",
+          "kind": "Function",
+          "location": {
+            "file": "D:\\Sources\\gd-addons-helper\\src\\gah\\godot.py",
+            "line_start": 155,
+            "line_end": 189,
+            "column_start": 0,
+            "column_end": 0
+          },
+          "language": "python",
+          "visibility": "Public",
+          "lines_of_code": 35,
+          "full_name": "GodotManager.validate_project",
+          "parent_id": null,
+          "is_async": false,
+          "is_test": false,
+          "is_generated": false,
+          "attributes": [],
+          "documentation": null
+        },
+        {
+          "id": 34,
+          "name": "<module:D:\\Sources\\gd-addons-helper\\src\\gah\\godot.py>",
+          "kind": "Function",
+          "location": {
+            "file": "D:\\Sources\\gd-addons-helper\\src\\gah\\godot.py",
+            "line_start": 1,
+            "line_end": 189,
+            "column_start": 0,
+            "column_end": 0
+          },
+          "language": "python",
+          "visibility": "Public",
+          "lines_of_code": 189,
+          "full_name": "<module:D:\\Sources\\gd-addons-helper\\src\\gah\\godot.py>",
+          "parent_id": null,
+          "is_async": false,
+          "is_test": false,
+          "is_generated": false,
+          "attributes": [],
+          "documentation": null
+        }
+      ],
+      "edges": [
+        {
+          "from": 28,
+          "to": 30,
+          "confidence": "Certain",
+          "is_conditional": false,
+          "is_recursive": false,
+          "call_count": 1
+        },
+        {
+          "from": 28,
+          "to": 29,
+          "confidence": "Certain",
+          "is_conditional": false,
+          "is_recursive": false,
+          "call_count": 1
+        }
+      ],
+      "entry_points": [
+        34
+      ]
+    },
+    "D:\\Sources\\gd-addons-helper\\src\\gah\\cli.py": {
+      "path": "D:\\Sources\\gd-addons-helper\\src\\gah\\cli.py",
+      "content_hash": 15749765557469953867,
+      "nodes": [
+        {
+          "id": 3,
+          "name": "init_config",
+          "kind": "Function",
+          "location": {
+            "file": "D:\\Sources\\gd-addons-helper\\src\\gah\\cli.py",
+            "line_start": 31,
+            "line_end": 73,
+            "column_start": 0,
+            "column_end": 0
+          },
+          "language": "python",
+          "visibility": "Public",
+          "lines_of_code": 43,
+          "full_name": "init_config",
+          "parent_id": null,
+          "is_async": false,
+          "is_test": false,
+          "is_generated": false,
+          "attributes": [
+            "route"
+          ],
+          "documentation": null
+        },
+        {
+          "id": 4,
+          "name": "_interactive_init",
+          "kind": "Function",
+          "location": {
+            "file": "D:\\Sources\\gd-addons-helper\\src\\gah\\cli.py",
+            "line_start": 76,
+            "line_end": 106,
+            "column_start": 0,
+            "column_end": 0
+          },
+          "language": "python",
+          "visibility": "Private",
+          "lines_of_code": 31,
+          "full_name": "_interactive_init",
+          "parent_id": null,
+          "is_async": false,
+          "is_test": false,
+          "is_generated": false,
+          "attributes": [],
+          "documentation": null
+        },
+        {
+          "id": 5,
+          "name": "publish_plugin",
+          "kind": "Function",
+          "location": {
+            "file": "D:\\Sources\\gd-addons-helper\\src\\gah\\cli.py",
+            "line_start": 110,
+            "line_end": 300,
+            "column_start": 0,
+            "column_end": 0
+          },
+          "language": "python",
+          "visibility": "Public",
+          "lines_of_code": 191,
+          "full_name": "publish_plugin",
+          "parent_id": null,
+          "is_async": false,
+          "is_test": false,
+          "is_generated": false,
+          "attributes": [
+            "route"
+          ],
+          "documentation": null
+        },
+        {
+          "id": 6,
+          "name": "show_config",
+          "kind": "Function",
+          "location": {
+            "file": "D:\\Sources\\gd-addons-helper\\src\\gah\\cli.py",
+            "line_start": 304,
+            "line_end": 328,
+            "column_start": 0,
+            "column_end": 0
+          },
+          "language": "python",
+          "visibility": "Public",
+          "lines_of_code": 25,
+          "full_name": "show_config",
+          "parent_id": null,
+          "is_async": false,
+          "is_test": false,
+          "is_generated": false,
+          "attributes": [
+            "route"
+          ],
+          "documentation": null
+        },
+        {
+          "id": 7,
+          "name": "check_status",
+          "kind": "Function",
+          "location": {
+            "file": "D:\\Sources\\gd-addons-helper\\src\\gah\\cli.py",
+            "line_start": 332,
+            "line_end": 364,
+            "column_start": 0,
+            "column_end": 0
+          },
+          "language": "python",
+          "visibility": "Public",
+          "lines_of_code": 33,
+          "full_name": "check_status",
+          "parent_id": null,
+          "is_async": false,
+          "is_test": false,
+          "is_generated": false,
+          "attributes": [
+            "route"
+          ],
+          "documentation": null
+        },
+        {
+          "id": 8,
+          "name": "show_version",
+          "kind": "Function",
+          "location": {
+            "file": "D:\\Sources\\gd-addons-helper\\src\\gah\\cli.py",
+            "line_start": 368,
+            "line_end": 371,
+            "column_start": 0,
+            "column_end": 0
+          },
+          "language": "python",
+          "visibility": "Public",
+          "lines_of_code": 4,
+          "full_name": "show_version",
+          "parent_id": null,
+          "is_async": false,
+          "is_test": false,
+          "is_generated": false,
+          "attributes": [
+            "route"
+          ],
+          "documentation": null
+        },
+        {
+          "id": 9,
+          "name": "main",
+          "kind": "Function",
+          "location": {
+            "file": "D:\\Sources\\gd-addons-helper\\src\\gah\\cli.py",
+            "line_start": 374,
+            "line_end": 382,
+            "column_start": 0,
+            "column_end": 0
+          },
+          "language": "python",
+          "visibility": "Public",
+          "lines_of_code": 9,
+          "full_name": "main",
+          "parent_id": null,
+          "is_async": false,
+          "is_test": false,
+          "is_generated": false,
+          "attributes": [],
+          "documentation": null
+        },
+        {
+          "id": 10,
+          "name": "<module:D:\\Sources\\gd-addons-helper\\src\\gah\\cli.py>",
+          "kind": "Function",
+          "location": {
+            "file": "D:\\Sources\\gd-addons-helper\\src\\gah\\cli.py",
+            "line_start": 1,
+            "line_end": 386,
+            "column_start": 0,
+            "column_end": 0
+          },
+          "language": "python",
+          "visibility": "Public",
+          "lines_of_code": 386,
+          "full_name": "<module:D:\\Sources\\gd-addons-helper\\src\\gah\\cli.py>",
+          "parent_id": null,
+          "is_async": false,
+          "is_test": false,
+          "is_generated": false,
+          "attributes": [],
+          "documentation": null
+        }
+      ],
+      "edges": [
+        {
+          "from": 3,
+          "to": 4,
+          "confidence": "Certain",
+          "is_conditional": false,
+          "is_recursive": false,
+          "call_count": 1
+        },
+        {
+          "from": 10,
+          "to": 9,
+          "confidence": "Certain",
+          "is_conditional": false,
+          "is_recursive": false,
+          "call_count": 1
+        }
+      ],
+      "entry_points": [
+        9,
+        10
+      ]
+    },
+    "D:\\Sources\\gd-addons-helper\\src\\gah\\github_manager.py": {
+      "path": "D:\\Sources\\gd-addons-helper\\src\\gah\\github_manager.py",
+      "content_hash": 11213939380926170619,
+      "nodes": [
+        {
+          "id": 19,
+          "name": "GitHubManager",
+          "kind": "Function",
+          "location": {
+            "file": "D:\\Sources\\gd-addons-helper\\src\\gah\\github_manager.py",
+            "line_start": 15,
+            "line_end": 331,
+            "column_start": 0,
+            "column_end": 0
+          },
+          "language": "python",
+          "visibility": "Public",
+          "lines_of_code": 317,
+          "full_name": "GitHubManager",
+          "parent_id": null,
+          "is_async": false,
+          "is_test": false,
+          "is_generated": false,
+          "attributes": [],
+          "documentation": null
+        },
+        {
+          "id": 20,
+          "name": "__init__",
+          "kind": "Function",
+          "location": {
+            "file": "D:\\Sources\\gd-addons-helper\\src\\gah\\github_manager.py",
+            "line_start": 18,
+            "line_end": 20,
+            "column_start": 0,
+            "column_end": 0
+          },
+          "language": "python",
+          "visibility": "Private",
+          "lines_of_code": 3,
+          "full_name": "GitHubManager.__init__",
+          "parent_id": null,
+          "is_async": false,
+          "is_test": false,
+          "is_generated": false,
+          "attributes": [],
+          "documentation": null
+        },
+        {
+          "id": 21,
+          "name": "is_gh_installed",
+          "kind": "Function",
+          "location": {
+            "file": "D:\\Sources\\gd-addons-helper\\src\\gah\\github_manager.py",
+            "line_start": 22,
+            "line_end": 33,
+            "column_start": 0,
+            "column_end": 0
+          },
+          "language": "python",
+          "visibility": "Public",
+          "lines_of_code": 12,
+          "full_name": "GitHubManager.is_gh_installed",
+          "parent_id": null,
+          "is_async": false,
+          "is_test": false,
+          "is_generated": false,
+          "attributes": [],
+          "documentation": null
+        },
+        {
+          "id": 22,
+          "name": "is_authenticated",
+          "kind": "Function",
+          "location": {
+            "file": "D:\\Sources\\gd-addons-helper\\src\\gah\\github_manager.py",
+            "line_start": 35,
+            "line_end": 46,
+            "column_start": 0,
+            "column_end": 0
+          },
+          "language": "python",
+          "visibility": "Public",
+          "lines_of_code": 12,
+          "full_name": "GitHubManager.is_authenticated",
+          "parent_id": null,
+          "is_async": false,
+          "is_test": false,
+          "is_generated": false,
+          "attributes": [],
+          "documentation": null
+        },
+        {
+          "id": 23,
+          "name": "create_repo",
+          "kind": "Function",
+          "location": {
+            "file": "D:\\Sources\\gd-addons-helper\\src\\gah\\github_manager.py",
+            "line_start": 48,
+            "line_end": 156,
+            "column_start": 0,
+            "column_end": 0
+          },
+          "language": "python",
+          "visibility": "Public",
+          "lines_of_code": 109,
+          "full_name": "GitHubManager.create_repo",
+          "parent_id": null,
+          "is_async": false,
+          "is_test": false,
+          "is_generated": false,
+          "attributes": [],
+          "documentation": null
+        },
+        {
+          "id": 24,
+          "name": "_push_existing_repo",
+          "kind": "Function",
+          "location": {
+            "file": "D:\\Sources\\gd-addons-helper\\src\\gah\\github_manager.py",
+            "line_start": 158,
+            "line_end": 191,
+            "column_start": 0,
+            "column_end": 0
+          },
+          "language": "python",
+          "visibility": "Private",
+          "lines_of_code": 34,
+          "full_name": "GitHubManager._push_existing_repo",
+          "parent_id": null,
+          "is_async": false,
+          "is_test": false,
+          "is_generated": false,
+          "attributes": [],
+          "documentation": null
+        },
+        {
+          "id": 25,
+          "name": "create_tag_and_release",
+          "kind": "Function",
+          "location": {
+            "file": "D:\\Sources\\gd-addons-helper\\src\\gah\\github_manager.py",
+            "line_start": 193,
+            "line_end": 266,
+            "column_start": 0,
+            "column_end": 0
+          },
+          "language": "python",
+          "visibility": "Public",
+          "lines_of_code": 74,
+          "full_name": "GitHubManager.create_tag_and_release",
+          "parent_id": null,
+          "is_async": false,
+          "is_test": false,
+          "is_generated": false,
+          "attributes": [],
+          "documentation": null
+        },
+        {
+          "id": 26,
+          "name": "_ensure_git_repo",
+          "kind": "Function",
+          "location": {
+            "file": "D:\\Sources\\gd-addons-helper\\src\\gah\\github_manager.py",
+            "line_start": 268,
+            "line_end": 331,
+            "column_start": 0,
+            "column_end": 0
+          },
+          "language": "python",
+          "visibility": "Private",
+          "lines_of_code": 64,
+          "full_name": "GitHubManager._ensure_git_repo",
+          "parent_id": null,
+          "is_async": false,
+          "is_test": false,
+          "is_generated": false,
+          "attributes": [],
+          "documentation": null
+        },
+        {
+          "id": 27,
+          "name": "<module:D:\\Sources\\gd-addons-helper\\src\\gah\\github_manager.py>",
+          "kind": "Function",
+          "location": {
+            "file": "D:\\Sources\\gd-addons-helper\\src\\gah\\github_manager.py",
+            "line_start": 1,
+            "line_end": 331,
+            "column_start": 0,
+            "column_end": 0
+          },
+          "language": "python",
+          "visibility": "Public",
+          "lines_of_code": 331,
+          "full_name": "<module:D:\\Sources\\gd-addons-helper\\src\\gah\\github_manager.py>",
+          "parent_id": null,
+          "is_async": false,
+          "is_test": false,
+          "is_generated": false,
+          "attributes": [],
+          "documentation": null
+        }
+      ],
+      "edges": [
+        {
+          "from": 19,
+          "to": 21,
+          "confidence": "Certain",
+          "is_conditional": false,
+          "is_recursive": false,
+          "call_count": 1
+        },
+        {
+          "from": 19,
+          "to": 22,
+          "confidence": "Certain",
+          "is_conditional": false,
+          "is_recursive": false,
+          "call_count": 1
+        },
+        {
+          "from": 19,
+          "to": 26,
+          "confidence": "Certain",
+          "is_conditional": false,
+          "is_recursive": false,
+          "call_count": 1
+        },
+        {
+          "from": 19,
+          "to": 20,
+          "confidence": "Certain",
+          "is_conditional": false,
+          "is_recursive": false,
+          "call_count": 1
+        }
+      ],
+      "entry_points": [
+        27
+      ]
+    },
+    "D:\\Sources\\gd-addons-helper\\src\\gah\\publisher.py": {
+      "path": "D:\\Sources\\gd-addons-helper\\src\\gah\\publisher.py",
+      "content_hash": 5440331410188670442,
+      "nodes": [
+        {
+          "id": 49,
+          "name": "AssetLibraryPublisher",
+          "kind": "Function",
+          "location": {
+            "file": "D:\\Sources\\gd-addons-helper\\src\\gah\\publisher.py",
+            "line_start": 20,
+            "line_end": 219,
+            "column_start": 0,
+            "column_end": 0
+          },
+          "language": "python",
+          "visibility": "Public",
+          "lines_of_code": 200,
+          "full_name": "AssetLibraryPublisher",
+          "parent_id": null,
+          "is_async": false,
+          "is_test": false,
+          "is_generated": false,
+          "attributes": [],
+          "documentation": null
+        },
+        {
+          "id": 50,
+          "name": "__init__",
+          "kind": "Function",
+          "location": {
+            "file": "D:\\Sources\\gd-addons-helper\\src\\gah\\publisher.py",
+            "line_start": 29,
+            "line_end": 30,
+            "column_start": 0,
+            "column_end": 0
+          },
+          "language": "python",
+          "visibility": "Private",
+          "lines_of_code": 2,
+          "full_name": "AssetLibraryPublisher.__init__",
+          "parent_id": null,
+          "is_async": false,
+          "is_test": false,
+          "is_generated": false,
+          "attributes": [],
+          "documentation": null
+        },
+        {
+          "id": 51,
+          "name": "publish",
+          "kind": "Function",
+          "location": {
+            "file": "D:\\Sources\\gd-addons-helper\\src\\gah\\publisher.py",
+            "line_start": 32,
+            "line_end": 39,
+            "column_start": 0,
+            "column_end": 0
+          },
+          "language": "python",
+          "visibility": "Public",
+          "lines_of_code": 8,
+          "full_name": "AssetLibraryPublisher.publish",
+          "parent_id": null,
+          "is_async": false,
+          "is_test": false,
+          "is_generated": false,
+          "attributes": [],
+          "documentation": null
+        },
+        {
+          "id": 52,
+          "name": "_publish_async",
+          "kind": "Function",
+          "location": {
+            "file": "D:\\Sources\\gd-addons-helper\\src\\gah\\publisher.py",
+            "line_start": 41,
+            "line_end": 119,
+            "column_start": 0,
+            "column_end": 0
+          },
+          "language": "python",
+          "visibility": "Private",
+          "lines_of_code": 79,
+          "full_name": "AssetLibraryPublisher._publish_async",
+          "parent_id": null,
+          "is_async": false,
+          "is_test": false,
+          "is_generated": false,
+          "attributes": [],
+          "documentation": null
+        },
+        {
+          "id": 53,
+          "name": "_get_api_config",
+          "kind": "Function",
+          "location": {
+            "file": "D:\\Sources\\gd-addons-helper\\src\\gah\\publisher.py",
+            "line_start": 121,
+            "line_end": 172,
+            "column_start": 0,
+            "column_end": 0
+          },
+          "language": "python",
+          "visibility": "Private",
+          "lines_of_code": 52,
+          "full_name": "AssetLibraryPublisher._get_api_config",
+          "parent_id": null,
+          "is_async": false,
+          "is_test": false,
+          "is_generated": false,
+          "attributes": [],
+          "documentation": null
+        },
+        {
+          "id": 54,
+          "name": "_build_task",
+          "kind": "Function",
+          "location": {
+            "file": "D:\\Sources\\gd-addons-helper\\src\\gah\\publisher.py",
+            "line_start": 174,
+            "line_end": 219,
+            "column_start": 0,
+            "column_end": 0
+          },
+          "language": "python",
+          "visibility": "Private",
+          "lines_of_code": 46,
+          "full_name": "AssetLibraryPublisher._build_task",
+          "parent_id": null,
+          "is_async": false,
+          "is_test": false,
+          "is_generated": false,
+          "attributes": [],
+          "documentation": null
+        },
+        {
+          "id": 55,
+          "name": "<module:D:\\Sources\\gd-addons-helper\\src\\gah\\publisher.py>",
+          "kind": "Function",
+          "location": {
+            "file": "D:\\Sources\\gd-addons-helper\\src\\gah\\publisher.py",
+            "line_start": 1,
+            "line_end": 219,
+            "column_start": 0,
+            "column_end": 0
+          },
+          "language": "python",
+          "visibility": "Public",
+          "lines_of_code": 219,
+          "full_name": "<module:D:\\Sources\\gd-addons-helper\\src\\gah\\publisher.py>",
+          "parent_id": null,
+          "is_async": false,
+          "is_test": false,
+          "is_generated": false,
+          "attributes": [],
+          "documentation": null
+        }
+      ],
+      "edges": [
+        {
+          "from": 49,
+          "to": 52,
+          "confidence": "Certain",
+          "is_conditional": false,
+          "is_recursive": false,
+          "call_count": 1
+        },
+        {
+          "from": 49,
+          "to": 53,
+          "confidence": "Certain",
+          "is_conditional": false,
+          "is_recursive": false,
+          "call_count": 1
+        },
+        {
+          "from": 49,
+          "to": 54,
+          "confidence": "Certain",
+          "is_conditional": false,
+          "is_recursive": false,
+          "call_count": 1
+        },
+        {
+          "from": 49,
+          "to": 50,
+          "confidence": "Certain",
+          "is_conditional": false,
+          "is_recursive": false,
+          "call_count": 1
+        }
+      ],
+      "entry_points": [
+        55
+      ]
+    },
+    "D:\\Sources\\gd-addons-helper\\src\\gah\\__main__.py": {
+      "path": "D:\\Sources\\gd-addons-helper\\src\\gah\\__main__.py",
+      "content_hash": 4968372118640706602,
+      "nodes": [
+        {
+          "id": 2,
+          "name": "<module:D:\\Sources\\gd-addons-helper\\src\\gah\\__main__.py>",
+          "kind": "Function",
+          "location": {
+            "file": "D:\\Sources\\gd-addons-helper\\src\\gah\\__main__.py",
+            "line_start": 1,
+            "line_end": 6,
+            "column_start": 0,
+            "column_end": 0
+          },
+          "language": "python",
+          "visibility": "Public",
+          "lines_of_code": 6,
+          "full_name": "<module:D:\\Sources\\gd-addons-helper\\src\\gah\\__main__.py>",
+          "parent_id": null,
+          "is_async": false,
+          "is_test": false,
+          "is_generated": false,
+          "attributes": [],
+          "documentation": null
+        }
+      ],
+      "edges": [],
+      "entry_points": [
+        2
+      ]
+    },
+    "D:\\Sources\\gd-addons-helper\\src\\gah\\config.py": {
+      "path": "D:\\Sources\\gd-addons-helper\\src\\gah\\config.py",
+      "content_hash": 215303584737090167,
+      "nodes": [
+        {
+          "id": 11,
+          "name": "ConfigManager",
+          "kind": "Function",
+          "location": {
+            "file": "D:\\Sources\\gd-addons-helper\\src\\gah\\config.py",
+            "line_start": 8,
+            "line_end": 88,
+            "column_start": 0,
+            "column_end": 0
+          },
+          "language": "python",
+          "visibility": "Public",
+          "lines_of_code": 81,
+          "full_name": "ConfigManager",
+          "parent_id": null,
+          "is_async": false,
+          "is_test": false,
+          "is_generated": false,
+          "attributes": [],
+          "documentation": null
+        },
+        {
+          "id": 12,
+          "name": "__init__",
+          "kind": "Function",
+          "location": {
+            "file": "D:\\Sources\\gd-addons-helper\\src\\gah\\config.py",
+            "line_start": 11,
+            "line_end": 24,
+            "column_start": 0,
+            "column_end": 0
+          },
+          "language": "python",
+          "visibility": "Private",
+          "lines_of_code": 14,
+          "full_name": "ConfigManager.__init__",
+          "parent_id": null,
+          "is_async": false,
+          "is_test": false,
+          "is_generated": false,
+          "attributes": [],
+          "documentation": null
+        },
+        {
+          "id": 13,
+          "name": "_load",
+          "kind": "Function",
+          "location": {
+            "file": "D:\\Sources\\gd-addons-helper\\src\\gah\\config.py",
+            "line_start": 26,
+            "line_end": 35,
+            "column_start": 0,
+            "column_end": 0
+          },
+          "language": "python",
+          "visibility": "Private",
+          "lines_of_code": 10,
+          "full_name": "ConfigManager._load",
+          "parent_id": null,
+          "is_async": false,
+          "is_test": false,
+          "is_generated": false,
+          "attributes": [],
+          "documentation": null
+        },
+        {
+          "id": 14,
+          "name": "save",
+          "kind": "Function",
+          "location": {
+            "file": "D:\\Sources\\gd-addons-helper\\src\\gah\\config.py",
+            "line_start": 37,
+            "line_end": 41,
+            "column_start": 0,
+            "column_end": 0
+          },
+          "language": "python",
+          "visibility": "Public",
+          "lines_of_code": 5,
+          "full_name": "ConfigManager.save",
+          "parent_id": null,
+          "is_async": false,
+          "is_test": false,
+          "is_generated": false,
+          "attributes": [],
+          "documentation": null
+        },
+        {
+          "id": 15,
+          "name": "get",
+          "kind": "Function",
+          "location": {
+            "file": "D:\\Sources\\gd-addons-helper\\src\\gah\\config.py",
+            "line_start": 43,
+            "line_end": 57,
+            "column_start": 0,
+            "column_end": 0
+          },
+          "language": "python",
+          "visibility": "Public",
+          "lines_of_code": 15,
+          "full_name": "ConfigManager.get",
+          "parent_id": null,
+          "is_async": false,
+          "is_test": false,
+          "is_generated": false,
+          "attributes": [],
+          "documentation": null
+        },
+        {
+          "id": 16,
+          "name": "set",
+          "kind": "Function",
+          "location": {
+            "file": "D:\\Sources\\gd-addons-helper\\src\\gah\\config.py",
+            "line_start": 59,
+            "line_end": 73,
+            "column_start": 0,
+            "column_end": 0
+          },
+          "language": "python",
+          "visibility": "Public",
+          "lines_of_code": 15,
+          "full_name": "ConfigManager.set",
+          "parent_id": null,
+          "is_async": false,
+          "is_test": false,
+          "is_generated": false,
+          "attributes": [],
+          "documentation": null
+        },
+        {
+          "id": 17,
+          "name": "delete",
+          "kind": "Function",
+          "location": {
+            "file": "D:\\Sources\\gd-addons-helper\\src\\gah\\config.py",
+            "line_start": 75,
+            "line_end": 88,
+            "column_start": 0,
+            "column_end": 0
+          },
+          "language": "python",
+          "visibility": "Public",
+          "lines_of_code": 14,
+          "full_name": "ConfigManager.delete",
+          "parent_id": null,
+          "is_async": false,
+          "is_test": false,
+          "is_generated": false,
+          "attributes": [],
+          "documentation": null
+        },
+        {
+          "id": 18,
+          "name": "<module:D:\\Sources\\gd-addons-helper\\src\\gah\\config.py>",
+          "kind": "Function",
+          "location": {
+            "file": "D:\\Sources\\gd-addons-helper\\src\\gah\\config.py",
+            "line_start": 1,
+            "line_end": 88,
+            "column_start": 0,
+            "column_end": 0
+          },
+          "language": "python",
+          "visibility": "Public",
+          "lines_of_code": 88,
+          "full_name": "<module:D:\\Sources\\gd-addons-helper\\src\\gah\\config.py>",
+          "parent_id": null,
+          "is_async": false,
+          "is_test": false,
+          "is_generated": false,
+          "attributes": [],
+          "documentation": null
+        }
+      ],
+      "edges": [
+        {
+          "from": 11,
+          "to": 13,
+          "confidence": "Certain",
+          "is_conditional": false,
+          "is_recursive": false,
+          "call_count": 1
+        },
+        {
+          "from": 11,
+          "to": 14,
+          "confidence": "Certain",
+          "is_conditional": false,
+          "is_recursive": false,
+          "call_count": 1
+        },
+        {
+          "from": 11,
+          "to": 14,
+          "confidence": "Certain",
+          "is_conditional": false,
+          "is_recursive": false,
+          "call_count": 1
+        },
+        {
+          "from": 11,
+          "to": 12,
+          "confidence": "Certain",
+          "is_conditional": false,
+          "is_recursive": false,
+          "call_count": 1
+        }
+      ],
+      "entry_points": [
+        18
+      ]
+    }
+  }
+}

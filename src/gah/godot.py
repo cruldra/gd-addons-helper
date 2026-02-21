@@ -5,7 +5,11 @@ import subprocess
 from pathlib import Path
 from typing import Optional
 
+from rich.console import Console
+
 from gah.config import ConfigManager
+
+console = Console()
 
 
 class GodotManager:
@@ -76,20 +80,23 @@ class GodotManager:
     def create_project(self, project_name: str) -> Path:
         """创建一个新的Godot项目用于发布
         
+        如果项目目录已存在，则直接返回现有目录路径
+        
         Args:
             project_name: 项目名称
             
         Returns:
-            创建的项目路径
+            项目路径（新建或已存在）
         """
         work_dir = Path.home() / ".gah" / "projects"
         work_dir.mkdir(parents=True, exist_ok=True)
         
-        # 清理已存在的同名项目
         project_path = work_dir / project_name
+        
+        # 如果目录已存在，直接返回现有目录
         if project_path.exists():
-            import shutil
-            shutil.rmtree(project_path)
+            console.print(f"  [dim]使用现有项目目录: {project_path}[/dim]")
+            return project_path
         
         project_path.mkdir(parents=True)
         

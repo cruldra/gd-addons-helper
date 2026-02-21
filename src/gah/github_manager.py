@@ -94,6 +94,10 @@ class GitHubManager:
             console.print("[red]✗[/red] 无法获取 GitHub 用户名")
             return False, ""
         
+        # 如果提供了项目路径，先初始化 git 仓库
+        if project_path:
+            self._ensure_git_repo(project_path)
+        
         # 检查仓库是否已存在
         repo_url = f"https://github.com/{username}/{repo_name}"
         
@@ -106,11 +110,7 @@ class GitHubManager:
             )
             if result.returncode == 0:
                 console.print(f"[yellow]![/yellow] 仓库已存在: {repo_url}")
-                
-                # 如果项目路径提供，尝试推送
-                if project_path:
-                    self._push_existing_repo(repo_name, project_path)
-                
+                # 不要在这里推送，由调用方决定是否推送
                 return True, repo_url
         except Exception:
             pass
@@ -155,41 +155,6 @@ class GitHubManager:
             console.print(f"[red]✗[/red] 创建出错: {e}")
             return False, ""
     
-    def _push_existing_repo(self, repo_name: str, project_path: Path) -> bool:
-        """推送到已存在的仓库"""
-        console.print(f"[dim]正在推送到现有仓库...[/dim]")
-        
-        try:
-            # 检查是否有远程 origin
-            result = subprocess.run(
-                ["git", "remote", "get-url", "origin"],
-                capture_output=True,
-                text=True,
-                cwd=str(project_path),
-            )
-            
-            if result.returncode != 0:
-                # 添加远程
-                username = self.username or ""
-                subprocess.run(
-                    ["git", "remote", "add", "origin", f"https://github.com/{username}/{repo_name}.git"],
-                    cwd=str(project_path),
-                    check=True,
-                )
-            
-            # 推送
-            subprocess.run(
-                ["git", "push", "-u", "origin", "main"],
-                cwd=str(project_path),
-                check=True,
-            )
-            console.print(f"[green]✓[/green] 推送成功")
-            return True
-            
-        except subprocess.CalledProcessError as e:
-            console.print(f"[yellow]![/yellow] 推送失败: {e}")
-            return False
-    
     def create_tag_and_release(
         self,
         project_path: Path,
@@ -207,6 +172,20 @@ class GitHubManager:
             是否成功
         """
         tag = f"v{version}"
+        
+        # 检查 tag 是否已存在
+        try:
+            result = subprocess.run(
+                ["git", "tag", "-l", tag],
+                cwd=str(project_path),
+                capture_output=True,
+                text=True,
+            )
+            if result.returncode == 0 and tag in result.stdout:
+                console.print(f"  [dim]Tag {tag} 已存在，跳过创建[/dim]")
+                return True
+        except Exception:
+            pass
         
         try:
             # 创建 tag
@@ -249,4 +228,69 @@ class GitHubManager:
                 
         except subprocess.CalledProcessError as e:
             console.print(f"[yellow]![/yellow] 创建 tag 失败: {e}")
+            return False
+
+    def _ensure_git_repo(self, project_path: Path) -> bool:
+        """确保项目目录是 git 仓库
+        
+        Args:
+            project_path: 项目路径
+            
+        Returns:
+            是否成功
+        """
+        git_dir = project_path / ".git"
+        
+        if git_dir.exists():
+            return True
+        
+        console.print(f"  [dim]初始化 git 仓库...[/dim]")
+        
+        try:
+            # 初始化 git 仓库
+            subprocess.run(
+                ["git", "init"],
+                cwd=str(project_path),
+                check=True,
+                capture_output=True,
+            )
+            
+            # 配置 git 用户信息（使用 GitHub 用户名或默认值）
+            username = self.username or "GAH User"
+            email = f"{username}@users.noreply.github.com"
+            
+            subprocess.run(
+                ["git", "config", "user.name", username],
+                cwd=str(project_path),
+                check=True,
+                capture_output=True,
+            )
+            
+            subprocess.run(
+                ["git", "config", "user.email", email],
+                cwd=str(project_path),
+                check=True,
+                capture_output=True,
+            )
+            
+            # 添加所有文件并提交
+            subprocess.run(
+                ["git", "add", "."],
+                cwd=str(project_path),
+                check=True,
+                capture_output=True,
+            )
+            
+            subprocess.run(
+                ["git", "commit", "-m", "Initial commit"],
+                cwd=str(project_path),
+                check=True,
+                capture_output=True,
+            )
+            
+            console.print(f"  [green]✓[/green] Git 仓库初始化完成")
+            return True
+            
+        except subprocess.CalledProcessError as e:
+            console.print(f"  [yellow]![/yellow] Git 初始化失败: {e}")
             return False

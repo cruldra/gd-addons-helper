@@ -35,6 +35,12 @@ def init_config(
     github_token: Optional[str] = typer.Option(
         None, "--github-token", help="GitHub个人访问令牌"
     ),
+    openai_api_key: Optional[str] = typer.Option(
+        None, "--openai-api-key", help="OpenAI API Key (用于 browser-use 自动填写表单)"
+    ),
+    openrouter_api_key: Optional[str] = typer.Option(
+        None, "--openrouter-api-key", help="OpenRouter API Key (替代 OpenAI)"
+    ),
 ) -> None:
     """初始化GAH配置"""
     config = ConfigManager()
@@ -52,8 +58,16 @@ def init_config(
         config.set("github.token", github_token)
         console.print("[green]✓[/green] GitHub Token已保存")
     
+    if openai_api_key:
+        config.set("openai.api_key", openai_api_key)
+        console.print("[green]✓[/green] OpenAI API Key已保存")
+    
+    if openrouter_api_key:
+        config.set("openrouter.api_key", openrouter_api_key)
+        console.print("[green]✓[/green] OpenRouter API Key已保存")
+    
     # 如果没有提供参数，进行交互式配置
-    if not godot_path and not github_token:
+    if not godot_path and not github_token and not openai_api_key and not openrouter_api_key:
         _interactive_init(config)
     
     console.print("\n[green]配置已保存到:[/green]", config.config_path)
@@ -78,6 +92,18 @@ def _interactive_init(config: ConfigManager) -> None:
     default_license = typer.prompt("默认开源协议", default="MIT")
     if default_license:
         config.set("plugin.default_license", default_license)
+    
+    # API Key 配置
+    console.print("\n[bold]AI API 配置 (用于自动填写表单):[/bold]")
+    console.print("[dim]支持 OpenAI 或 OpenRouter[/dim]\n")
+    
+    openai_api_key = typer.prompt("OpenAI API Key (如果没有请直接回车)", default="")
+    if openai_api_key:
+        config.set("openai.api_key", openai_api_key)
+    else:
+        openrouter_api_key = typer.prompt("OpenRouter API Key (如果没有请直接回车)", default="")
+        if openrouter_api_key:
+            config.set("openrouter.api_key", openrouter_api_key)
 
 
 @app.command(name="publish")
@@ -175,13 +201,28 @@ def publish_plugin(
     
     # 5. Git操作
     console.print("\n[bold cyan]步骤 4/5:[/bold cyan] 准备Git仓库...")
-    detected_repo_url = plugin_manager.get_git_remote_url()
+    
+    # 检测项目目录是否已经是 git 仓库
+    is_git_repo = (project_path / ".git").exists()
+    detected_repo_url = None
+    repo_exists = False
+    
+    if is_git_repo:
+        console.print("  [green]✓[/green] 检测到已存在的 Git 仓库")
+        detected_repo_url = plugin_manager.get_git_remote_url()
+        if detected_repo_url:
+            console.print(f"  [green]✓[/green] 远程仓库地址: {detected_repo_url}")
+            repo_url = detected_repo_url
+            repo_exists = True
     
     if not repo_url:
         repo_url = detected_repo_url
     
-    if repo_url:
-        console.print(f"  [green]✓[/green] 检测到远程仓库: {repo_url}")
+    if repo_exists:
+        console.print(f"  [green]✓[/green] 使用现有远程仓库: {repo_url}")
+        console.print("  [dim]跳过仓库创建和推送步骤[/dim]")
+    elif repo_url:
+        console.print(f"  [green]✓[/green] 使用远程仓库: {repo_url}")
     elif auto_create_repo:
         # 自动创建 GitHub 仓库
         console.print("  [dim]自动创建 GitHub 仓库...[/dim]")

@@ -2,7 +2,7 @@
 name = "gd-addons-helper"
 version = "0.1.0"
 description = "Godot插件发布助手 - 自动化Godot Asset Library发布流程"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 readme = "README.md"
 license = { text = "MIT" }
 authors = [
@@ -23,11 +23,10 @@ classifiers = [
 dependencies = [
     "typer>=0.9.0",
     "rich>=13.0.0",
-    "playwright>=1.40.0",
+    "browser-use>=0.1.40",
     "gitpython>=3.1.40",
     "pydantic>=2.5.0",
     "toml>=0.10.2",
-    "httpx>=0.25.0",
 ]
 
 [project.scripts]
