@@ -36,10 +36,16 @@ def init_config(
         None, "--github-token", help="GitHub个人访问令牌"
     ),
     openai_api_key: Optional[str] = typer.Option(
-        None, "--openai-api-key", help="OpenAI API Key (用于 browser-use 自动填写表单)"
+        None, "--openai-api-key", help="OpenAI API Key (已弃用，现使用 Playwright 直接填写)"
     ),
     openrouter_api_key: Optional[str] = typer.Option(
-        None, "--openrouter-api-key", help="OpenRouter API Key (替代 OpenAI)"
+        None, "--openrouter-api-key", help="OpenRouter API Key (已弃用)"
+    ),
+    godot_username: Optional[str] = typer.Option(
+        None, "--godot-username", help="Godot资产库用户名"
+    ),
+    godot_password: Optional[str] = typer.Option(
+        None, "--godot-password", help="Godot资产库密码"
     ),
 ) -> None:
     """初始化GAH配置"""
@@ -66,8 +72,16 @@ def init_config(
         config.set("openrouter.api_key", openrouter_api_key)
         console.print("[green]✓[/green] OpenRouter API Key已保存")
     
+    if godot_username:
+        config.set("godot.username", godot_username)
+        console.print("[green]✓[/green] Godot用户名已保存")
+    
+    if godot_password:
+        config.set("godot.password", godot_password)
+        console.print("[green]✓[/green] Godot密码已保存")
+    
     # 如果没有提供参数，进行交互式配置
-    if not godot_path and not github_token and not openai_api_key and not openrouter_api_key:
+    if not any([godot_path, github_token, openai_api_key, openrouter_api_key, godot_username, godot_password]):
         _interactive_init(config)
     
     console.print("\n[green]配置已保存到:[/green]", config.config_path)
@@ -93,17 +107,18 @@ def _interactive_init(config: ConfigManager) -> None:
     if default_license:
         config.set("plugin.default_license", default_license)
     
-    # API Key 配置
-    console.print("\n[bold]AI API 配置 (用于自动填写表单):[/bold]")
-    console.print("[dim]支持 OpenAI 或 OpenRouter[/dim]\n")
+    # Godot 资产库登录配置
+    console.print("\n[bold]Godot 资产库登录配置 (用于自动填写表单):[/bold]")
+    godot_username = typer.prompt("Godot资产库用户名", default=config.get("godot.username", ""))
+    if godot_username:
+        config.set("godot.username", godot_username)
     
-    openai_api_key = typer.prompt("OpenAI API Key (如果没有请直接回车)", default="")
-    if openai_api_key:
-        config.set("openai.api_key", openai_api_key)
-    else:
-        openrouter_api_key = typer.prompt("OpenRouter API Key (如果没有请直接回车)", default="")
-        if openrouter_api_key:
-            config.set("openrouter.api_key", openrouter_api_key)
+    godot_password = typer.prompt("Godot资产库密码", default=config.get("godot.password", ""), hide_input=True)
+    if godot_password:
+        config.set("godot.password", godot_password)
+    
+    # API Key 配置已弃用，跳过
+    pass
 
 
 @app.command(name="publish")

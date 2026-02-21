@@ -21,6 +21,7 @@ class PluginInfo:
     license: str = "MIT"
     repo_url: str = ""
     script: str = ""
+    commit_hash: str = ""
     dependencies: list[str] = field(default_factory=list)
 
 
@@ -105,6 +106,9 @@ class PluginManager:
         # 确定脚本路径
         script = existing_cfg.get("script", "")
         
+        # 获取最新提交哈希
+        commit_hash = self._get_commit_hash_from_git() or ""
+        
         return PluginInfo(
             name=plugin_name,
             version=plugin_version,
@@ -114,7 +118,20 @@ class PluginManager:
             godot_version=godot_version,
             license=license,
             script=script,
+            commit_hash=commit_hash,
         )
+    
+    def _get_commit_hash_from_git(self) -> Optional[str]:
+        """从git获取最新提交哈希"""
+        if not self._repo:
+            return None
+        
+        try:
+            return self._repo.head.commit.hexsha
+        except Exception:
+            pass
+        
+        return None
     
     def _read_existing_config(self) -> dict:
         """读取现有的plugin.cfg文件"""
