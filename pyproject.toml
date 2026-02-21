@@ -35,9 +35,9 @@ gah = "gah.cli:main"
 gd-addons-helper = "gah.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/yourusername/gd-addons-helper"
-Repository = "https://github.com/yourusername/gd-addons-helper"
-Issues = "https://github.com/yourusername/gd-addons-helper/issues"
+Homepage = "https://github.com/cruldra/gd-addons-helper"
+Repository = "https://github.com/cruldra/gd-addons-helper"
+Issues = "https://github.com/cruldra/gd-addons-helper/issues"
 
 [build-system]
 requires = ["hatchling"]

@@ -273,7 +273,7 @@ script="{plugin_info.script}"
 
 ---
 
-*本插件使用 [GAH](https://github.com/yourusername/gd-addons-helper) 发布*
+*本插件使用 [GAH](https://github.com/cruldra/gd-addons-helper) 发布*
 """
         
         readme.write_text(content, encoding="utf-8")

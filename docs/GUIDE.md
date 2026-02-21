@@ -21,7 +21,7 @@
 uv tool install gd-addons-helper
 
 # 从 GitHub 安装最新版
-uv tool install git+https://github.com/yourusername/gd-addons-helper
+uv tool install git+https://github.com/cruldra/gd-addons-helper
 
 # 本地开发安装
 uv tool install -e .
@@ -36,7 +36,7 @@ pip install gd-addons-helper
 ### 方式三: 从源码运行
 
 ```bash
-git clone https://github.com/yourusername/gd-addons-helper
+git clone https://github.com/cruldra/gd-addons-helper
 cd gd-addons-helper
 uv sync
 uv run python -m gah --help

@@ -15,31 +15,15 @@ from gah.godot import GodotManager
 from gah.plugin import PluginManager
 from gah.publisher import AssetLibraryPublisher
 
+
+console = Console()
+
 app = typer.Typer(
     name="gah",
     help="Godot插件发布助手 - 自动化Godot Asset Library发布流程",
     no_args_is_help=True,
+    add_completion=False,
 )
-console = Console()
-
-
-def version_callback(value: bool) -> None:
-    """显示版本信息"""
-    if value:
-        from gah import __version__
-        console.print(f"[bold blue]GAH[/bold blue] version [green]{__version__}[/green]")
-        raise typer.Exit()
-
-
-@app.callback()
-def main(
-    version: Optional[bool] = typer.Option(
-        None, "--version", "-v", callback=version_callback, is_eager=True,
-        help="显示版本信息"
-    ),
-) -> None:
-    """Godot插件发布助手"""
-    pass
 
 
 @app.command(name="init")
@@ -288,5 +272,23 @@ def check_status() -> None:
         console.print(f"[dim]- 工作目录: {work_dir} (将在首次发布时创建)[/dim]")
 
 
-if __name__ == "__main__":
+@app.command(name="version")
+def show_version():
+    """显示版本信息"""
+    from gah import __version__
+    console.print(f"[bold blue]GAH[/bold blue] version [green]{__version__}[/green]")
+
+
+def main():
+    """CLI入口点"""
+    import sys
+    # 处理 --version 和 -v 参数
+    if len(sys.argv) > 1 and sys.argv[1] in ("--version", "-v"):
+        from gah import __version__
+        console.print(f"[bold blue]GAH[/bold blue] version [green]{__version__}[/green]")
+        return
     app()
+
+
+if __name__ == "__main__":
+    main()
