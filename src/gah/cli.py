@@ -11,6 +11,7 @@ from rich.console import Console
 from rich.panel import Panel
 
 from gah.config import ConfigManager
+from gah.github_manager import GitHubManager
 from gah.godot import GodotManager
 from gah.plugin import PluginManager
 from gah.publisher import AssetLibraryPublisher
@@ -111,6 +112,12 @@ def publish_plugin(
     skip_browser: bool = typer.Option(
         False, "--skip-browser", help="跳过浏览器自动提交"
     ),
+    auto_create_repo: bool = typer.Option(
+        True, "--auto-create-repo/--no-auto-create-repo", help="自动创建 GitHub 仓库"
+    ),
+    private_repo: bool = typer.Option(
+        False, "--private", help="创建私有仓库 (默认公开)"
+    ),
 ) -> None:
     """发布插件到Godot Asset Library"""
     
@@ -175,8 +182,52 @@ def publish_plugin(
     
     if repo_url:
         console.print(f"  [green]✓[/green] 检测到远程仓库: {repo_url}")
+    elif auto_create_repo:
+        # 自动创建 GitHub 仓库
+        console.print("  [dim]自动创建 GitHub 仓库...[/dim]")
+        
+        github_manager = GitHubManager(config.data)
+        
+        # 检查 gh CLI
+        if not github_manager.is_gh_installed():
+            console.print("  [yellow]![/yellow] 未检测到 GitHub CLI (gh)")
+            console.print("  [dim]安装指南: https://cli.github.com/[/dim]")
+            console.print("  [dim]或使用 --no-auto-create-repo 手动提供仓库 URL[/dim]")
+            
+            # 回退到手动输入
+            repo_url = typer.prompt("请输入GitHub仓库URL (如 https://github.com/username/repo) 或按 Ctrl+C 取消")
+        elif not github_manager.is_authenticated():
+            console.print("  [yellow]![/yellow] GitHub CLI 未登录")
+            console.print("  [dim]请先运行: gh auth login[/dim]")
+            
+            # 回退到手动输入
+            repo_url = typer.prompt("请输入GitHub仓库URL (如 https://github.com/username/repo) 或按 Ctrl+C 取消")
+        else:
+            # 生成仓库名 (使用插件名称的蛇形命名)
+            import re
+            repo_name = re.sub(r'[^a-zA-Z0-9]+', '_', plugin_info.name.lower()).strip('_')
+            
+            success, repo_url = github_manager.create_repo(
+                repo_name=repo_name,
+                description=plugin_info.description,
+                private=private_repo,
+                project_path=project_path,
+            )
+            
+            if not success:
+                console.print("  [red]✗[/red] 自动创建仓库失败")
+                repo_url = typer.prompt("请输入GitHub仓库URL (如 https://github.com/username/repo) 或按 Ctrl+C 取消")
+            else:
+                console.print(f"  [green]✓[/green] 仓库创建成功: {repo_url}")
+                
+                # 创建 tag 和 release
+                github_manager.create_tag_and_release(
+                    project_path=project_path,
+                    version=plugin_info.version,
+                    description=f"Release {plugin_info.version}",
+                )
     else:
-        console.print("  [yellow]![/yellow] 未检测到GitHub仓库")
+        console.print("  [yellow]![/yellow] 未检测到GitHub仓库 (已禁用自动创建)")
         repo_url = typer.prompt("请输入GitHub仓库URL (如 https://github.com/username/repo)")
     
     if not repo_url:
