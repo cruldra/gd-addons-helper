@@ -35,12 +35,6 @@ def init_config(
     github_token: Optional[str] = typer.Option(
         None, "--github-token", help="GitHub个人访问令牌"
     ),
-    openai_api_key: Optional[str] = typer.Option(
-        None, "--openai-api-key", help="OpenAI API Key (已弃用，现使用 Playwright 直接填写)"
-    ),
-    openrouter_api_key: Optional[str] = typer.Option(
-        None, "--openrouter-api-key", help="OpenRouter API Key (已弃用)"
-    ),
     godot_username: Optional[str] = typer.Option(
         None, "--godot-username", help="Godot资产库用户名"
     ),
@@ -64,14 +58,6 @@ def init_config(
         config.set("github.token", github_token)
         console.print("[green]✓[/green] GitHub Token已保存")
     
-    if openai_api_key:
-        config.set("openai.api_key", openai_api_key)
-        console.print("[green]✓[/green] OpenAI API Key已保存")
-    
-    if openrouter_api_key:
-        config.set("openrouter.api_key", openrouter_api_key)
-        console.print("[green]✓[/green] OpenRouter API Key已保存")
-    
     if godot_username:
         config.set("godot.username", godot_username)
         console.print("[green]✓[/green] Godot用户名已保存")
@@ -81,7 +67,7 @@ def init_config(
         console.print("[green]✓[/green] Godot密码已保存")
     
     # 如果没有提供参数，进行交互式配置
-    if not any([godot_path, github_token, openai_api_key, openrouter_api_key, godot_username, godot_password]):
+    if not any([godot_path, github_token, godot_username, godot_password]):
         _interactive_init(config)
     
     console.print("\n[green]配置已保存到:[/green]", config.config_path)
@@ -116,9 +102,6 @@ def _interactive_init(config: ConfigManager) -> None:
     godot_password = typer.prompt("Godot资产库密码", default=config.get("godot.password", ""), hide_input=True)
     if godot_password:
         config.set("godot.password", godot_password)
-    
-    # API Key 配置已弃用，跳过
-    pass
 
 
 @app.command(name="publish")
